@@ -1,5 +1,5 @@
-import { optimalProcrastinationWindow } from "../../lib/bulletin";
-import { CORS_HEADERS, preflight } from "../../lib/http";
+import { optimalProcrastinationWindow } from "../_bulletin";
+import { CORS_HEADERS, preflight } from "../_cors";
 
 export async function OPTIONS(): Promise<Response> {
   return preflight();

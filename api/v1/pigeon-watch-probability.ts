@@ -1,5 +1,5 @@
-import { pigeonWatchProbability } from "../../lib/bulletin";
-import { CORS_HEADERS, preflight } from "../../lib/http";
+import { pigeonWatchProbability } from "../_bulletin";
+import { CORS_HEADERS, preflight } from "../_cors";
 
 export async function OPTIONS(): Promise<Response> {
   return preflight();
