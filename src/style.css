@@ -1,0 +1,261 @@
+:root {
+  --paper: #f3efe4;
+  --paper-2: #e8e2d2;
+  --ink: #1b1a17;
+  --navy: #1c2f4a;
+  --mute: #5c584e;
+  --rule: #1c2f4a;
+  --hair: #c9c2b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #d9d3c4;
+  color: var(--ink);
+  font-family: "Source Serif 4", "Times New Roman", Times, serif;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at top, #efe9db 0%, #d9d3c4 70%);
+}
+
+.sheet {
+  position: relative;
+  max-width: 52rem;
+  margin: 28px auto 96px;
+  padding: 36px 42px 48px;
+  background: var(--paper);
+  box-shadow: 0 1px 0 #fff8, 0 18px 50px #1c2f4a22;
+  border: 1px solid #cfc8b6;
+}
+
+.sheet::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' /%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.masthead {
+  margin-bottom: 2.2rem;
+}
+
+.station {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.rules {
+  height: 7px;
+  border-top: 3px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+}
+
+.journal {
+  margin: 12px 0 0;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+h2 {
+  margin: 2rem 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid var(--navy);
+  padding-bottom: 4px;
+}
+
+.section-note {
+  margin: 0.4rem 0 0.8rem;
+  color: var(--mute);
+  font-style: italic;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--navy);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+
+th {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--navy);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+  background: #efe9d8;
+}
+
+.confidence {
+  font-variant-numeric: tabular-nums;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+button {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+  padding: 7px 11px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+button:hover,
+button.active {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.2em;
+  margin: 0 0 8px;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.json-out,
+.snippet {
+  margin: 0;
+  padding: 14px 16px;
+  background: #f7f4ea;
+  border: 1px solid var(--navy);
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--navy);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.footnotes {
+  font-size: 0.92rem;
+  color: var(--mute);
+}
+
+.footnotes ol {
+  padding-left: 1.2rem;
+}
+
+.footnotes li {
+  margin-bottom: 0.55rem;
+}
+
+.footnotes code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+}
+
+.colophon {
+  margin-top: 2.4rem;
+  padding-top: 12px;
+  border-top: 1px solid var(--navy);
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.colophon p {
+  margin: 0 0 8px;
+}
+
+.webring a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.webring a:hover {
+  text-decoration: underline;
+}
+
+.dot {
+  margin: 0 8px;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    margin: 0;
+    padding: 24px 18px 72px;
+    border: 0;
+  }
+
+  .station {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
