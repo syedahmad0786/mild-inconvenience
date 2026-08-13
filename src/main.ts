@@ -1,5 +1,7 @@
 import "./style.css";
+import { animate, press } from "motion";
 import type { Observation, TodayBulletin } from "../lib/bulletin";
+import { bindTilt, grainCss, reducedMotion } from "./studio";
 
 const endpoints = [
   { path: "/api/v1/today", label: "Hourly bundle" },
@@ -94,7 +96,32 @@ function fail(err: unknown): void {
   jsonOut.textContent = "No observation.";
 }
 
+function mountGrain(opacity: number): void {
+  const css = document.createElement("style");
+  css.textContent = grainCss(opacity);
+  document.head.append(css);
+  const el = document.createElement("div");
+  el.className = "studio-grain";
+  el.setAttribute("aria-hidden", "true");
+  document.body.append(el);
+}
+
+function mountStudio(): void {
+  const sheet = document.querySelector<HTMLElement>(".sheet");
+  bindTilt(sheet, 7, 20);
+  mountGrain(0.17);
+  if (reducedMotion()) return;
+  if (sheet) {
+    void animate(sheet, { opacity: [0, 1], transform: ["translateY(26px)", "translateY(0px)"] }, { duration: 0.8 });
+  }
+  press("button[data-path]", (el) => {
+    animate(el, { scale: 0.97 }, { duration: 0.1 });
+    return () => animate(el, { scale: 1 }, { duration: 0.2 });
+  });
+}
+
 async function boot(): Promise<void> {
+  mountStudio();
   renderCurl();
   bindControls();
   const data = await retrieve("/api/v1/today");

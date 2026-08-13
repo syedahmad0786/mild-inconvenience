@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><rect width="64" height="64" fill="#f3efe4"/>
+         <rect x="8" y="10" width="48" height="44" fill="#f7f3e8" stroke="#1c2f4a" stroke-width="2"/>
+         <rect x="12" y="14" width="40" height="3" fill="#1c2f4a"/>
+         <rect x="12" y="47" width="40" height="2" fill="#1c2f4a"/>
+         <circle cx="44" cy="36" r="10" fill="none" stroke="#8b3a2a" stroke-width="2"/>
+         <text x="44" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#8b3a2a">MI</text></svg>
